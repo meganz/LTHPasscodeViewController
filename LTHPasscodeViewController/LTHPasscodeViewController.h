@@ -327,6 +327,17 @@
  */
 @property (nonatomic, strong) UINavigationBar *navBar;
 /**
+ @brief Optional. Called on every layout with the passcode view. Returns the insets from the view edges to the area
+ where the prompt, the passcode field and the labels are placed. Leave it @c nil, or return @c UIEdgeInsetsZero, to use
+ the whole view.
+ */
+@property (nonatomic, copy) UIEdgeInsets (^contentInsetsProvider)(UIView *view);
+/**
+ @brief Optional. Called on every layout with the passcode view (iOS 26 and later). Returns the top position of the
+ navigation bar. Leave it @c nil, or return 0, to keep the default position.
+ */
+@property (nonatomic, copy) CGFloat (^navBarTopProvider)(UIView *view);
+/**
  @brief A Boolean value that indicates whether the navigation bar is translucent (@c YES) or not (@c NO).
  */
 @property (nonatomic, assign) BOOL navigationBarTranslucent;

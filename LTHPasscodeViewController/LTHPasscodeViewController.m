@@ -642,8 +642,14 @@ static const NSInteger LTHMaxPasscodeDigits = 10;
 
 - (void)viewWillLayoutSubviews {
     [super viewWillLayoutSubviews];
-    _animatingView.frame = self.view.bounds;
+    _animatingView.frame = [self _animatingViewFrame];
     [self setUpOptionButtonLocation];
+}
+
+// The view bounds, minus the insets from contentInsetsProvider when it is set.
+- (CGRect)_animatingViewFrame {
+    if (self.contentInsetsProvider == nil) return self.view.bounds;
+    return UIEdgeInsetsInsetRect(self.view.bounds, self.contentInsetsProvider(self.view));
 }
 
 - (void)refreshNavBar {
@@ -807,6 +813,11 @@ static const NSInteger LTHMaxPasscodeDigits = 10;
     CGFloat top = MAX(safe.top, [LTHPasscodeViewController getStatusBarHeight]);
     if (top == 0) {
         top = margin;
+    }
+    // A value above 0 from navBarTopProvider replaces the default top.
+    CGFloat customTop = self.navBarTopProvider ? self.navBarTopProvider(self.view) : 0;
+    if (customTop > 0) {
+        top = customTop;
     }
     // iOS 26 portrait (no horizontal safe-area inset): use the margin. In landscape the notch inset provides it.
     CGFloat x = (safe.left == 0) ? margin : safe.left;
@@ -2118,7 +2129,7 @@ static const NSInteger LTHMaxPasscodeDigits = 10;
      therefore no animation is needed to perform this nice transition.
      */
     [self rotateAccordingToStatusBarOrientationAndSupportedOrientations];
-    _animatingView.frame = self.view.bounds;
+    _animatingView.frame = [self _animatingViewFrame];
 }
 
 // And to his AGWindowView: https://github.com/hfossli/AGWindowView
