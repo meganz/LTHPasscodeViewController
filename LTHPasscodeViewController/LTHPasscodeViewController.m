@@ -814,8 +814,8 @@ static const NSInteger LTHMaxPasscodeDigits = 10;
     if (top == 0) {
         top = margin;
     }
-    // A value above 0 from navBarTopProvider replaces the default top.
-    CGFloat customTop = self.navBarTopProvider ? self.navBarTopProvider(self.view) : 0;
+    // A value above 0 from navigationBarTopPositionProvider replaces the default top.
+    CGFloat customTop = self.navigationBarTopPositionProvider ? self.navigationBarTopPositionProvider(self.view) : 0;
     if (customTop > 0) {
         top = customTop;
     }

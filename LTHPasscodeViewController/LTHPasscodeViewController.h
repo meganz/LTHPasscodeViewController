@@ -336,7 +336,7 @@
  @brief Optional. Called on every layout with the passcode view (iOS 26 and later). Returns the top position of the
  navigation bar. Leave it @c nil, or return 0, to keep the default position.
  */
-@property (nonatomic, copy) CGFloat (^navBarTopProvider)(UIView *view);
+@property (nonatomic, copy) CGFloat (^navigationBarTopPositionProvider)(UIView *view);
 /**
  @brief A Boolean value that indicates whether the navigation bar is translucent (@c YES) or not (@c NO).
  */
